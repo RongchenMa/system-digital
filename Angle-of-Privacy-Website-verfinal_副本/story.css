@@ -1,0 +1,18 @@
+/* Stories: venetian-blind transitions + text pages. Colours/fonts continue style.css and the book. */
+#runway{position:relative;width:1px;pointer-events:none}
+.topbar{z-index:8}
+body.story-mode .hud:not(.topbar){opacity:0!important;pointer-events:none}
+body.story-mode .top-tools{opacity:0;pointer-events:none}
+body.story-mode #stage{pointer-events:none}
+.top-tools{transition:opacity .3s}
+
+.scroll-cue{left:50%;bottom:10.5%;transform:translateX(-50%);text-align:center;font-size:13px;font-style:italic;display:flex;flex-direction:column;align-items:center;gap:10px;mix-blend-mode:difference;color:#ededed}
+.scroll-cue i{display:block;width:1px;height:34px;background:currentColor;opacity:.7}
+
+/* blinds */
+#blinds{position:fixed;inset:0;z-index:6;pointer-events:none;--h:6.25svh}
+.slat{position:absolute;left:0;width:100%;top:calc(var(--i)*var(--h));height:calc(var(--h) + 1px);overflow:hidden;visibility:hidden;will-change:transform;transform-origin:50% 50%;--shade:0}
+.slat:after{content:'';position:absolute;inset:0;background:#000;opacity:var(--shade);box-shadow:inset 0 -1px 0 #0000006b,inset 0 1px 0 #ffffff1f}
+.face{position:absolute;left:0;width:100%;top:calc(var(--i)*var(--h)*-1);height:100svh;isolation:isolate;background:#131312}
+
+@media(max-width:760px){.scroll-cue{bottom:8%}}

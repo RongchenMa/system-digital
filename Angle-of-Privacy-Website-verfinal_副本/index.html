@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0d0d">
+<meta name="description" content="Angle of Privacy. An interactive photographic print: open a hand to reveal, make a wide sweep to reverse."><title>Angle of Privacy</title>
+<link rel="preload" href="./assets/SabonLTPro-Regular.otf" as="font" type="font/otf" crossorigin><link rel="preload" href="./assets/DrCarbfredPro.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="./style.css?v=print-2"><link rel="stylesheet" href="./story.css?v=cover"><link rel="stylesheet" href="./edition.css?v=opening">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body class="inverted" data-view="print" data-tone="print" data-polarity="negative">
+<svg class="svg-defs" aria-hidden="true"><defs><symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol><symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 3v6m7 0v6m-7 0v6"/></symbol><symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol></defs></svg>
+<header class="hud topbar"><a id="aboutButton" class="project-name signature" href="#about" aria-label="About Angle of Privacy">Angle of Privacy</a><a id="backFromAbout" class="back-link" href="#print" hidden><span aria-hidden="true">←</span> <span>Back to the print</span></a><div class="top-tools"><button id="settingsButton" aria-expanded="false" aria-controls="settings">Adjust <svg><use href="#sliders"/></svg></button><button id="helpButton" aria-label="Interaction notes" aria-haspopup="dialog" aria-expanded="false" aria-controls="help">?</button></div></header>
+<main id="print" aria-label="Interactive print">
+<div id="stage" tabindex="0" aria-label="Interactive Venetian blinds. Drag to turn, scroll to zoom, double-click to reverse the print. Arrow keys adjust angle and orientation."></div>
+<div id="runway" aria-hidden="true"></div>
+<div id="blinds" aria-hidden="true"></div>
+<aside id="settings" class="hud settings" aria-label="Print adjustments" hidden>
+<div class="settings-heading"><span>In the margins</span><button id="closeSettings" aria-label="Close adjustments">×</button></div>
+<div class="control"><label for="angle">Opening <output id="angleValue">62<span>°</span></output></label><input id="angle" type="range" min="0" max="85" value="62"></div>
+<div class="control"><label for="opacity">Opacity <output id="opacityValue">85<span>%</span></output></label><input id="opacity" type="range" min="0" max="100" value="85"></div>
+<div class="control"><label for="softness">Image softness <output id="softnessValue">65<span>%</span></output></label><input id="softness" type="range" min="0" max="100" value="65"></div>
+<div class="control"><label for="grain">Paper grain <output id="grainValue">65<span>%</span></output></label><input id="grain" type="range" min="0" max="100" value="65"></div>
+<div class="control"><label for="bloom">Halation <output id="bloomValue">12<span>%</span></output></label><input id="bloom" type="range" min="0" max="100" value="12"></div>
+<div class="control"><label for="motion">Movement <output id="motionValue">18<span>%</span></output></label><input id="motion" type="range" min="0" max="100" value="18"></div>
+<button id="resetButton" class="reset-button"><svg><use href="#reset"/></svg>Reset the view</button><p class="settings-note">Drag to turn. Scroll to move closer.<br>Double-click or press I to reverse.</p>
+</aside>
+<section id="cameraWindow" class="hud camera-window" aria-label="Camera study. Drag the lower-right corner to resize.">
+<div class="camera-top"><span>the other side</span><button id="cameraMinimize" aria-label="Collapse camera study">−</button></div>
+<div class="camera-content"><video id="video" autoplay muted playsinline aria-hidden="true"></video><canvas id="previewFrame" aria-label="Softened, monochrome camera image"></canvas><canvas id="handCanvas" aria-hidden="true"></canvas><div id="cameraPlaceholder" class="camera-placeholder"><div class="study-image" aria-hidden="true"></div><span id="cameraMessage">A place for the observer.</span></div></div>
+<div class="camera-bottom"><span id="trackingLabel">Camera off</span><button id="cameraButton"><span>Start camera</span></button></div>
+</section>
+<div class="hud view-note"><p>Open your hand to reveal.<br><em>Make a wide sweep to reverse.</em></p><span id="handStatus">Or double-click the field.</span></div>
+<button type="button" class="hud scroll-cue" id="scrollCue"><span>Scroll, and the blinds will close.</span><i aria-hidden="true"></i></button>
+<footer class="hud bottom-bar"><span class="author">Rongchen Ma</span><div class="readouts"><span id="angleReadout">62°</span><span id="fps" aria-hidden="true">— fps</span></div><div class="bottom-tools"><output id="polarityStatus" aria-live="polite">negative</output><button id="hideButton" aria-label="Hide interface. Press H to restore." title="Hide interface · H">[ – ]</button><button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen · F"><svg><use href="#expand"/></svg></button></div></footer>
+<button id="restoreUI" aria-label="Show interface" hidden>Show notes · H</button>
+<div id="loading" class="loading" role="status"><span class="handwritten opening-title" aria-hidden="true">Angle of Privacy</span><p class="opening-status">Preparing the print…</p></div>
+</main>
+  <main id="stories" hidden></main>
+
+  <main id="about" aria-labelledby="aboutTitle" hidden>
+    <div class="about-inner">
+      <header class="about-heading">
+        <p class="edition-label">The project</p>
+        <h1 id="aboutTitle" tabindex="-1"><span class="signature">Angle of Privacy</span></h1>
+      </header>
+      <figure class="binding">
+        <img src="./assets/book-binding.jpg" width="1800" height="1090" alt="The physical book opened to its folded, overlapping leaves.">
+        <figcaption>Angle of Privacy · The physical edition</figcaption>
+      </figure>
+      <div class="about-copy">
+        <blockquote>“The slats create a boundary that is neither entirely present nor entirely absent.”</blockquote>
+        <p>The digital edition begins with a photographic print that opens, closes and reverses. The image is cropped, softened and rebuilt through halftone marks, carrying the texture of the printed page into the screen.</p>
+        <p class="edition-credit">Project, photographs and publication by Rongchen Ma</p>
+        <a class="rule-link" href="./assets/angle-of-privacy.pdf" target="_blank" rel="noopener">Read the full publication <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </main>
+
+<div class="paper-grain" aria-hidden="true"></div>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="drawer-heading">
+      <span class="edition-label">A note on participation</span>
+      <button id="closeHelp" type="button" aria-label="Close interaction notes" autofocus><span class="close-help-mark" aria-hidden="true"></span></button>
+    </div>
+    <h2 id="helpTitle">What do you wish to reveal?</h2>
+    <section>
+      <h3>The print</h3>
+      <p>Drag the print to change your viewpoint. Pinch or Control-scroll to move closer. Double-click the print or press I to change its polarity.</p>
+    </section>
+    <section>
+      <h3>Hand gestures</h3>
+      <p>Start the camera and open your fingers to turn the slats. Close your hand to let the view disappear. Move your palm to change the angle, or make a wide sweep with an open hand to reverse the print.</p>
+      <p class="privacy-note">Camera images are processed on your device. The hand-tracking model downloads the first time you use it.</p>
+    </section>
+    <section>
+      <h3>The book</h3>
+      <p>Use Previous and Next, the left and right arrow keys, or swipe sideways. The chapter index stays within reach as you read.</p>
+    </section>
+    <section class="shortcuts">
+      <h3>Print shortcuts</h3>
+      <p><kbd>I</kbd> Reverse <kbd>F</kbd> Fullscreen <kbd>H</kbd> Hide controls <kbd>R</kbd> Reset</p>
+    </section>
+  </dialog>
+<div id="toast" role="status"></div>
+<script defer src="./stories.js"></script>
+<script defer src="./story.js?v=cover"></script>
+<script defer src="./gesture.js"></script>
+<script defer src="./app.js?v=opening"></script>
+</body></html>
